@@ -1,0 +1,429 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Christmas Letter ♡</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #090909;
+    color: white;
+    font-family: Georgia, serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* CHRISTMAS BACKGROUND */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: -100%;
+    background-image:
+        radial-gradient(white 1px, transparent 1px),
+        radial-gradient(#aaa 1px, transparent 1px);
+    background-size: 75px 75px, 110px 110px;
+    background-position: 0 0, 35px 45px;
+    opacity: 0.3;
+    animation: stars 35s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes stars {
+    from { transform: translateY(0); }
+    to { transform: translateY(100px); }
+}
+
+/* INTRO SCREEN */
+
+.intro {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 25px;
+    animation: fadeIn 2s ease;
+}
+
+.intro .icon {
+    font-size: 45px;
+    margin-bottom: 20px;
+    animation: floating 3s infinite ease-in-out;
+}
+
+.intro h2 {
+    font-size: 26px;
+    font-weight: normal;
+    font-style: italic;
+    margin-bottom: 15px;
+}
+
+.intro p {
+    color: #aaa;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+}
+
+button {
+    padding: 12px 30px;
+    border: 1px solid #ddd;
+    background: transparent;
+    color: white;
+    border-radius: 30px;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+button:hover {
+    background: white;
+    color: black;
+    transform: scale(1.08);
+}
+
+/* LETTER CONTAINER */
+
+.letter-container {
+    display: none;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+/* NOTEBOOK PAPER */
+
+.paper {
+    position: relative;
+    width: min(92vw, 480px);
+    height: 85vh;
+    max-height: 780px;
+    min-height: 450px;
+
+    background:
+        repeating-linear-gradient(
+            transparent,
+            transparent 31px,
+            #d5d5d5 32px
+        ),
+        #f3f0e9;
+
+    color: #333;
+    padding: 48px 25px 65px 65px;
+
+    box-shadow: 0 15px 60px rgba(255,255,255,0.12);
+
+    transform-origin: top center;
+    animation: unfold 1.5s ease forwards;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.paper::-webkit-scrollbar {
+    width: 3px;
+}
+
+.paper::-webkit-scrollbar-thumb {
+    background: #999;
+}
+
+/* NOTEBOOK HOLES */
+
+.holes {
+    position: absolute;
+    top: 15px;
+    left: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 23px;
+}
+
+.holes span {
+    width: 13px;
+    height: 13px;
+    background: #161616;
+    border-radius: 50%;
+    box-shadow: inset 1px 1px 3px #777;
+}
+
+/* LETTER TEXT */
+
+.date {
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    color: #888;
+    margin-bottom: 20px;
+}
+
+#message {
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+    line-height: 32px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    min-height: 300px;
+}
+
+.cursor {
+    display: inline-block;
+    width: 2px;
+    height: 15px;
+    background: #444;
+    margin-left: 2px;
+    animation: blink 0.7s infinite;
+    vertical-align: middle;
+}
+
+/* FLOATING CHRISTMAS DECORATIONS */
+
+.rose {
+    position: absolute;
+    right: 22px;
+    bottom: 18px;
+    font-size: 30px;
+    opacity: 0.7;
+    animation: floating 3s ease-in-out infinite;
+}
+
+.snowflake {
+    position: fixed;
+    top: -20px;
+    color: white;
+    opacity: 0.6;
+    pointer-events: none;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes unfold {
+    0% {
+        opacity: 0;
+        transform: rotateX(65deg) translateY(50px);
+    }
+    100% {
+        opacity: 1;
+        transform: rotateX(0deg) translateY(0);
+    }
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0) rotate(-8deg);
+    }
+    50% {
+        transform: translateY(-12px) rotate(8deg);
+    }
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* MOBILE SCREEN */
+
+@media(max-width: 400px) {
+    .paper {
+        padding-left: 53px;
+        padding-right: 17px;
+    }
+
+    #message {
+        font-size: 11px;
+        line-height: 30px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- INTRO SCREEN -->
+
+<div class="intro" id="intro">
+
+    <div class="icon">🎄</div>
+
+    <h2>A little Christmas letter...</h2>
+
+    <p>some words i've kept for a long time.</p>
+
+    <button onclick="openLetter()">
+        Open my letter ♡
+    </button>
+
+</div>
+
+
+<!-- LETTER SCREEN -->
+
+<div class="letter-container" id="letterContainer">
+
+    <div class="paper" id="paper">
+
+        <div class="holes">
+            <span></span><span></span>
+            <span></span><span></span>
+            <span></span><span></span>
+            <span></span><span></span>
+            <span></span><span></span>
+            <span></span>
+        </div>
+
+        <div class="date">December 25, 2026</div>
+
+        <div id="message"></div>
+
+        <span class="cursor" id="cursor"></span>
+
+        <div class="rose">🥀</div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* YOUR CHRISTMAS LETTER */
+
+const letter = `merry xmas ! 🤶
+
+n sya tau ni macam tiba ii but i feel like it’s time for me to tell you something i’ve kept to myself for quite a long time.
+
+took me until now to find the courage to kasitau kamu sbb nda mau ruin our friendship… well n i think tau suda kamu apa saya mau cakap, so i won’t make it too obvious hahaha yolo.
+
+i’ve liked you since tahun 3 and i guess those feelings stayed longer than i expected lol until kmuu ada suda gelpren idk around form 4 or 5.
+
+Jadi situ ler sya start belajar keep moving forward haaa gituu.
+
+dan kalo kamu tertanya knapa baru skrang mau kasitau, its bcs i’ve spent years holding on to a feeling that i knew mmg takkan kemana ii n i just wanted to be honest with myself and finally let it out.
+
+I don’t want to be delusional oso like idk man …not expect anything from you dho, n i’m not telling u this to change anything antara kiter, n we still can be remain as a friend.
+
+i just thought it was something worth saying before leaving it in the past, before 2026 ends …
+
+maybe we are meant to meet but not to be.
+
+sya harap ur journey growing in God continues n full of blessings too. semoga tahun depan menjadi tahun berkat kamu n semua yg kmu mau terjadi. may God continue to guide u in everything you do.
+
+anyway, saya rasa itu ja kot n if kmu nda mau balas ni pun i is okay jerr hoho.
+
+i know, take ur time n if kamu mau ignore saya pun okay jer .. saya pun respect ur pilihan n xmau kmu rasa tak selesa sbb ni.
+
+sya juga faham if things may not be the same on your side, and that’s completely okayyy bang.
+
+its just mau kasitau kmu jer while still respecting ur feelings n boundaries.
+
+n don’t worry im not forcing you anything it’s just luahan dari hati haa gitu.
+
+and merry christmas, God bless u . 🎄`;
+
+
+/* OPEN LETTER */
+
+let typingTimer;
+
+function openLetter() {
+
+    document.getElementById("intro").style.display = "none";
+
+    const container = document.getElementById("letterContainer");
+    container.style.display = "flex";
+
+    const message = document.getElementById("message");
+    const cursor = document.getElementById("cursor");
+    const paper = document.getElementById("paper");
+
+    message.textContent = "";
+    cursor.style.display = "inline-block";
+
+    let index = 0;
+
+    function typeWriter() {
+
+        if (index < letter.length) {
+
+            message.textContent += letter.charAt(index);
+            index++;
+
+            paper.scrollTop = paper.scrollHeight;
+
+            let speed = letter.charAt(index - 1) === "\n" ? 350 : 35;
+
+            typingTimer = setTimeout(typeWriter, speed);
+
+        } else {
+
+            cursor.style.display = "none";
+
+        }
+
+    }
+
+    setTimeout(typeWriter, 1500);
+
+}
+
+
+/* FALLING SNOW */
+
+function createSnow() {
+
+    const snow = document.createElement("div");
+
+    snow.className = "snowflake";
+    snow.textContent = "❄";
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (Math.random() * 10 + 10) + "px";
+    snow.style.animationDuration = (Math.random() * 5 + 5) + "s";
+
+    document.body.appendChild(snow);
+
+    setTimeout(() => {
+        snow.remove();
+    }, 10000);
+
+}
+
+setInterval(createSnow, 500);
+
+</script>
+
+</body>
+</html>
